@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>PulseMeet — HD Video Chat & Collaboration</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <!-- Toast container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- ======================== SCREEN 1: LANDING ======================== -->
+  <section id="screen-landing" class="screen screen-landing active">
+    <header class="landing-header">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="6" width="14" height="12" rx="3" />
+            <path d="m16 10 5-3v10l-5-3z" />
+          </svg>
+        </div>
+        <span class="brand-name">PulseMeet</span>
+      </div>
+      <div class="landing-header-actions">
+        <span id="live-clock" class="muted-pill"></span>
+        <button class="icon-btn" id="btn-theme-landing" title="Toggle theme" aria-label="Toggle theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="landing-main">
+      <div class="landing-hero">
+        <div class="hero-badge">
+          <span class="pulse-dot"></span> Peer-to-peer WebRTC &bull; Zero sign-up
+        </div>
+        <h1>Crystal-clear video meetings with everything built in.</h1>
+        <p class="hero-sub">
+          HD video &amp; audio, screen sharing, direct messaging, file sharing, live whiteboard, polls, shared notes, call recording, live captions, and host controls — all in one fast room.
+        </p>
+
+        <div class="feature-pills">
+          <span>🎥 HD WebRTC</span>
+          <span>🖥️ Screen Share</span>
+          <span>🎨 Whiteboard</span>
+          <span>📊 Live Polls</span>
+          <span>📝 Shared Notes</span>
+          <span>⏺ Recording</span>
+          <span>💬 DMs &amp; Files</span>
+          <span>🔒 Waiting Room</span>
+        </div>
+
+        <div id="recent-rooms-wrap" class="recent-rooms hidden">
+          <div class="recent-rooms-title">Recent Meetings</div>
+          <div id="recent-rooms-list" class="recent-rooms-list"></div>
+        </div>
+      </div>
+
+      <div class="landing-card">
+        <div class="card-tabs">
+          <button class="card-tab active" data-landing-tab="create">New Meeting</button>
+          <button class="card-tab" data-landing-tab="join">Join Meeting</button>
+        </div>
+
+        <!-- Create Tab -->
+        <div id="landing-tab-create" class="card-tab-pane active">
+          <div class="form-group">
+            <label for="create-title">Meeting Title <span class="opt">(optional)</span></label>
+            <input id="create-title" type="text" maxlength="60" placeholder="e.g. Design Sync, Study Group" autocomplete="off" />
+          </div>
+
+          <button type="button" class="accordion-toggle" id="btn-toggle-create-opts">
+            <span>Security &amp; room options</span>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+
+          <div id="create-extra-opts" class="accordion-content hidden">
+            <div class="form-group">
+              <label for="create-room-id">Custom Room Code <span class="opt">(optional)</span></label>
+              <input id="create-room-id" type="text" maxlength="48" placeholder="e.g. product-standup" autocomplete="off" />
+            </div>
+            <div class="form-group">
+              <label for="create-password">Room Password <span class="opt">(optional)</span></label>
+              <input id="create-password" type="password" maxlength="64" placeholder="Protect with a passcode" autocomplete="new-password" />
+            </div>
+            <label class="switch-row">
+              <span>Enable Waiting Room (approve guests)</span>
+              <input id="create-waiting-room" type="checkbox" />
+              <span class="switch-ui"></span>
+            </label>
+          </div>
+
+          <button id="btn-create-meeting" class="btn btn-primary btn-lg btn-block">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>
+            Create &amp; Enter Lobby
+          </button>
+        </div>
+
+        <!-- Join Tab -->
+        <div id="landing-tab-join" class="card-tab-pane">
+          <div class="form-group">
+            <label for="join-room-input">Room Code or Invite Link</label>
+            <input id="join-room-input" type="text" placeholder="abc-defg-hij or paste invite URL" autocomplete="off" />
+          </div>
+          <button id="btn-go-join" class="btn btn-primary btn-lg btn-block">
+            Continue to Green Room
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+          </button>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <!-- ======================== SCREEN 2: GREEN ROOM (PRE-JOIN) ======================== -->
+  <section id="screen-lobby" class="screen screen-lobby">
+    <header class="lobby-header">
+      <button class="btn btn-ghost btn-sm" id="btn-lobby-back">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+        Back
+      </button>
+      <div class="brand">
+        <div class="brand-logo sm" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="6" width="14" height="12" rx="3" />
+            <path d="m16 10 5-3v10l-5-3z" />
+          </svg>
+        </div>
+        <span class="brand-name">PulseMeet</span>
+      </div>
+      <div class="room-code-chip" id="lobby-room-chip"></div>
+    </header>
+
+    <main class="lobby-main">
+      <div class="lobby-preview-col">
+        <div class="preview-stage" id="lobby-preview-stage">
+          <video id="lobby-video" autoplay muted playsinline></video>
+          <div id="lobby-avatar-fallback" class="avatar-fallback">
+            <div class="avatar-circle lg" id="lobby-avatar-circle">G</div>
+            <p class="avatar-subtext" id="lobby-cam-status">Camera is off</p>
+          </div>
+
+          <div class="preview-top-badges">
+            <span id="lobby-mic-meter-badge" class="glass-badge">
+              <div class="audio-bars" id="lobby-audio-bars">
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
+              <span id="lobby-mic-label">Mic ready</span>
+            </span>
+            <button class="glass-icon-btn" id="btn-lobby-mirror" title="Mirror video">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M5 8l4 4-4 4V8zm14 0-4 4 4 4V8z"/></svg>
+            </button>
+          </div>
+
+          <div class="preview-controls">
+            <button class="circle-ctrl" id="btn-lobby-mic" title="Toggle Microphone">
+              <svg class="icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3M8 22h8"/></svg>
+              <svg class="icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m2 2 20 20M18.89 13.23A7.12 7.12 0 0 0 19 12v-2M5 10v2a7 7 0 0 0 12 5M15 9.34V5a3 3 0 0 0-5.68-1.33M9 9v3a3 3 0 0 0 5.12 2.12M12 19v3M8 22h8"/></svg>
+            </button>
+            <button class="circle-ctrl" id="btn-lobby-cam" title="Toggle Camera">
+              <svg class="icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-3v10l-6-3z"/></svg>
+              <svg class="icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m2 2 20 20M10.66 6H14a2 2 0 0 1 2 2v2.34l6-3v10l-2-1M16 16a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h2"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="effect-strip" id="lobby-effects">
+          <button class="effect-pill active" data-effect="none">None</button>
+          <button class="effect-pill" data-effect="blur-light">Soft Blur</button>
+          <button class="effect-pill" data-effect="blur-strong">Studio Vignette</button>
+          <button class="effect-pill" data-effect="warm">Warm</button>
+          <button class="effect-pill" data-effect="bw">B&amp;W</button>
+          <button class="effect-pill" data-effect="studio">Bright</button>
+        </div>
+
+        <div class="device-selectors">
+          <div class="device-select-wrap">
+            <label for="lobby-mic-select">Microphone</label>
+            <select id="lobby-mic-select"></select>
+          </div>
+          <div class="device-select-wrap">
+            <label for="lobby-cam-select">Camera</label>
+            <select id="lobby-cam-select"></select>
+          </div>
+          <div class="device-select-wrap" id="lobby-speaker-wrap">
+            <label for="lobby-speaker-select">Speaker</label>
+            <select id="lobby-speaker-select"></select>
+          </div>
+        </div>
+      </div>
+
+      <div class="lobby-join-col">
+        <div class="lobby-join-card">
+          <h2 id="lobby-heading">Ready to join?</h2>
+          <p id="lobby-subtitle" class="muted-text">Set your name and check your audio &amp; video before entering.</p>
+
+          <div id="lobby-device-warning" class="info-banner hidden"></div>
+
+          <div class="form-group">
+            <label for="lobby-name">Display Name</label>
+            <input id="lobby-name" type="text" maxlength="40" placeholder="Enter your name" autocomplete="name" />
+          </div>
+
+          <div class="form-group">
+            <label>Avatar Color</label>
+            <div class="color-swatches" id="lobby-color-swatches"></div>
+          </div>
+
+          <div class="form-group hidden" id="lobby-password-group">
+            <label for="lobby-password">Room Password</label>
+            <input id="lobby-password" type="password" placeholder="Enter room password" autocomplete="off" />
+          </div>
+
+          <div id="lobby-room-badges" class="room-meta-badges"></div>
+
+          <button id="btn-join-now" class="btn btn-primary btn-lg btn-block">
+            Join Meeting Now
+          </button>
+
+          <div id="lobby-waiting-state" class="waiting-box hidden">
+            <div class="spinner"></div>
+            <h3>Waiting to be admitted…</h3>
+            <p class="muted-text">The meeting host has been notified and will let you in shortly.</p>
+            <button id="btn-cancel-wait" class="btn btn-ghost btn-sm">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <!-- ======================== SCREEN 3: IN-CALL STUDIO ======================== -->
+  <section id="screen-call" class="screen screen-call">
+    <!-- Top Bar -->
+    <header class="call-topbar">
+      <div class="topbar-left">
+        <div class="brand-logo sm" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="6" width="14" height="12" rx="3" />
+            <path d="m16 10 5-3v10l-5-3z" />
+          </svg>
+        </div>
+        <div class="room-info">
+          <div class="room-title-row">
+            <span id="call-room-title" class="call-room-title">Meeting</span>
+            <button class="chip-copy" id="btn-copy-link" title="Copy invite link">
+              <span id="call-room-code"></span>
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </button>
+          </div>
+          <div class="room-status-row">
+            <span id="call-timer" class="status-meta">00:00</span>
+            <span id="badge-host" class="mini-badge host hidden">Host</span>
+            <span id="badge-cohost" class="mini-badge cohost hidden">Co-Host</span>
+            <span id="badge-locked" class="mini-badge warn hidden">🔒 Locked</span>
+            <span id="badge-waiting-room" class="mini-badge info hidden">Waiting Room</span>
+            <span id="badge-recording" class="mini-badge rec hidden"><span class="rec-dot"></span> REC <span id="rec-timer">00:00</span></span>
+            <span id="badge-saver" class="mini-badge info hidden">Audio Saver</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <button class="topbar-pill" id="btn-open-invite" title="Invite people">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>
+          <span>Invite</span>
+        </button>
+
+        <div class="segmented" title="Layout view">
+          <button class="seg-btn active" id="btn-view-grid" title="Gallery Grid">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          </button>
+          <button class="seg-btn" id="btn-view-speaker" title="Speaker Spotlight">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="12" rx="2"/><rect x="3" y="18" width="5" height="3" rx="1"/><rect x="9.5" y="18" width="5" height="3" rx="1"/><rect x="16" y="18" width="5" height="3" rx="1"/></svg>
+          </button>
+        </div>
+
+        <button class="icon-btn" id="btn-open-stats" title="Connection stats">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 18v-2M8 18v-5M13 18v-8M18 18V6"/></svg>
+        </button>
+
+        <button class="icon-btn" id="btn-fullscreen" title="Fullscreen (F)">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+        </button>
+
+        <button class="icon-btn" id="btn-open-shortcuts" title="Keyboard shortcuts (?)">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01"/></svg>
+        </button>
+
+        <button class="icon-btn" id="btn-theme-call" title="Toggle theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main workspace area (Stage + optional Side Drawer) -->
+    <div class="call-body">
+      <main class="stage-wrap" id="stage-wrap">
+        <!-- Waiting room banner for hosts -->
+        <div id="waiting-alert-banner" class="waiting-banner hidden">
+          <span id="waiting-alert-text">Someone is waiting to join</span>
+          <div class="waiting-banner-actions">
+            <button class="btn btn-primary btn-xs" id="btn-banner-view-waiting">Review</button>
+          </div>
+        </div>
+
+        <!-- Video Grid / Spotlight Container -->
+        <div id="video-stage" class="video-stage layout-grid"></div>
+
+        <!-- Floating Reactions Overlay -->
+        <div id="reactions-layer" class="reactions-layer" aria-hidden="true"></div>
+
+        <!-- Live Captions Bar -->
+        <div id="captions-bar" class="captions-bar hidden" aria-live="polite"></div>
+
+        <!-- Collaborative Whiteboard Overlay -->
+        <div id="whiteboard-overlay" class="whiteboard-overlay hidden">
+          <div class="wb-toolbar">
+            <div class="wb-group">
+              <button class="wb-tool active" data-wb-tool="pen" title="Pen">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
+              </button>
+              <button class="wb-tool" data-wb-tool="highlighter" title="Highlighter">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 11-6 6v3h9l3-3"/><path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/></svg>
+              </button>
+              <button class="wb-tool" data-wb-tool="line" title="Line">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5"/></svg>
+              </button>
+              <button class="wb-tool" data-wb-tool="rect" title="Rectangle">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="5" width="16" height="14" rx="1"/></svg>
+              </button>
+              <button class="wb-tool" data-wb-tool="circle" title="Circle">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/></svg>
+              </button>
+              <button class="wb-tool" data-wb-tool="text" title="Text">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg>
+              </button>
+              <button class="wb-tool" data-wb-tool="eraser" title="Eraser">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7M5 11l9 9"/></svg>
+              </button>
+            </div>
+
+            <div class="wb-divider"></div>
+
+            <div class="wb-colors" id="wb-colors">
+              <button class="wb-color active" data-color="#f8fafc" style="background:#f8fafc"></button>
+              <button class="wb-color" data-color="#6366f1" style="background:#6366f1"></button>
+              <button class="wb-color" data-color="#ef4444" style="background:#ef4444"></button>
+              <button class="wb-color" data-color="#10b981" style="background:#10b981"></button>
+              <button class="wb-color" data-color="#f59e0b" style="background:#f59e0b"></button>
+              <button class="wb-color" data-color="#ec4899" style="background:#ec4899"></button>
+              <button class="wb-color" data-color="#38bdf8" style="background:#38bdf8"></button>
+              <button class="wb-color" data-color="#0f172a" style="background:#0f172a"></button>
+            </div>
+
+            <div class="wb-divider"></div>
+
+            <label class="wb-size-wrap" title="Brush size">
+              <span>Size</span>
+              <input type="range" id="wb-size" min="1" max="24" value="4" />
+            </label>
+
+            <div class="wb-divider"></div>
+
+            <div class="wb-group">
+              <button class="wb-btn" id="wb-undo" title="Undo">Undo</button>
+              <button class="wb-btn" id="wb-clear" title="Clear board">Clear</button>
+              <button class="wb-btn" id="wb-export" title="Download PNG">Save PNG</button>
+              <button class="wb-btn danger" id="wb-close" title="Close whiteboard">Close</button>
+            </div>
+          </div>
+          <div class="wb-canvas-wrap">
+            <canvas id="whiteboard-canvas"></canvas>
+            <div class="wb-hint">Shared Whiteboard — everyone in the room sees your drawings in real time</div>
+          </div>
+        </div>
+      </main>
+
+      <!-- Side Drawer -->
+      <aside id="side-drawer" class="side-drawer" aria-label="Meeting panel">
+        <div class="drawer-header">
+          <div class="drawer-tabs">
+            <button class="drawer-tab active" data-tab="chat">
+              Chat <span id="badge-chat-unread" class="tab-badge hidden">0</span>
+            </button>
+            <button class="drawer-tab" data-tab="people">
+              People <span id="badge-people-count" class="tab-badge neutral">1</span>
+            </button>
+            <button class="drawer-tab" data-tab="polls">
+              Polls <span id="badge-polls-unread" class="tab-badge hidden">!</span>
+            </button>
+            <button class="drawer-tab" data-tab="notes">Notes</button>
+            <button class="drawer-tab" data-tab="transcript">CC Log</button>
+          </div>
+          <button class="icon-btn sm" id="btn-close-drawer" title="Close panel">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <!-- TAB: CHAT -->
+        <div class="drawer-pane active" id="pane-chat">
+          <div class="pane-toolbar">
+            <select id="chat-target" class="compact-select" title="Send message to">
+              <option value="">To: Everyone</option>
+            </select>
+            <button class="btn btn-ghost btn-xs" id="btn-export-chat" title="Export chat transcript">Export</button>
+          </div>
+          <div id="chat-messages" class="chat-messages"></div>
+          <div id="typing-indicator" class="typing-indicator hidden"></div>
+          <div id="chat-file-preview" class="file-preview hidden"></div>
+          <form id="chat-form" class="chat-composer">
+            <input type="file" id="chat-file-input" class="hidden" />
+            <button type="button" class="icon-btn sm" id="btn-chat-attach" title="Attach file (max 5 MB)">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+            </button>
+            <textarea id="chat-input" rows="1" placeholder="Send a message… (Enter to send)" maxlength="2000"></textarea>
+            <button type="submit" class="btn btn-primary btn-sm" id="btn-chat-send" title="Send">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+            </button>
+          </form>
+        </div>
+
+        <!-- TAB: PEOPLE -->
+        <div class="drawer-pane" id="pane-people">
+          <div class="pane-toolbar">
+            <input id="people-search" class="compact-input" type="text" placeholder="Search participants…" />
+            <button class="btn btn-ghost btn-xs host-only hidden" id="btn-mute-all">Mute All</button>
+          </div>
+          <div class="pane-scroll">
+            <div id="waiting-section" class="people-section hidden">
+              <div class="section-label">Waiting Room (<span id="waiting-count">0</span>)</div>
+              <div id="waiting-list" class="people-list"></div>
+            </div>
+            <div id="hands-section" class="people-section hidden">
+              <div class="section-label">Raised Hands (<span id="hands-count">0</span>)</div>
+              <div id="hands-list" class="people-list"></div>
+            </div>
+            <div class="people-section">
+              <div class="section-label">In This Meeting (<span id="in-meeting-count">1</span>)</div>
+              <div id="people-list" class="people-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB: POLLS -->
+        <div class="drawer-pane" id="pane-polls">
+          <div class="pane-toolbar">
+            <span class="muted-text sm">Live Polls</span>
+            <button class="btn btn-primary btn-xs" id="btn-toggle-poll-form">+ New Poll</button>
+          </div>
+          <form id="poll-create-form" class="poll-form hidden">
+            <input id="poll-question" type="text" maxlength="200" placeholder="Ask a question…" required />
+            <div id="poll-options-inputs" class="poll-options-inputs">
+              <input type="text" class="poll-opt-input" maxlength="100" placeholder="Option 1" required />
+              <input type="text" class="poll-opt-input" maxlength="100" placeholder="Option 2" required />
+            </div>
+            <div class="poll-form-row">
+              <button type="button" class="btn btn-ghost btn-xs" id="btn-add-poll-opt">+ Add option</button>
+              <label class="checkbox-inline"><input type="checkbox" id="poll-multiple" /> Allow multiple</label>
+            </div>
+            <div class="poll-form-actions">
+              <button type="button" class="btn btn-ghost btn-xs" id="btn-cancel-poll">Cancel</button>
+              <button type="submit" class="btn btn-primary btn-xs">Launch Poll</button>
+            </div>
+          </form>
+          <div id="polls-list" class="pane-scroll polls-list"></div>
+        </div>
+
+        <!-- TAB: NOTES -->
+        <div class="drawer-pane" id="pane-notes">
+          <div class="pane-toolbar">
+            <span id="notes-meta" class="muted-text sm">Synced with everyone</span>
+            <button class="btn btn-ghost btn-xs" id="btn-export-notes">Download .md</button>
+          </div>
+          <textarea id="shared-notes" class="notes-textarea" placeholder="Write shared meeting notes, action items, or agenda points…&#10;&#10;Everyone in the call sees updates live."></textarea>
+        </div>
+
+        <!-- TAB: TRANSCRIPT -->
+        <div class="drawer-pane" id="pane-transcript">
+          <div class="pane-toolbar">
+            <span class="muted-text sm">Live Captions Log</span>
+            <div style="display:flex;gap:6px;">
+              <button class="btn btn-ghost btn-xs" id="btn-toggle-cc-from-tab">Turn On CC</button>
+              <button class="btn btn-ghost btn-xs" id="btn-export-transcript">Export</button>
+            </div>
+          </div>
+          <div id="transcript-list" class="pane-scroll transcript-list"></div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Bottom Floating Control Dock -->
+    <footer class="control-dock-wrap">
+      <div class="control-dock">
+        <button class="dock-btn" id="btn-mic" title="Microphone (M)">
+          <svg class="icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3M8 22h8"/></svg>
+          <svg class="icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m2 2 20 20M18.89 13.23A7.12 7.12 0 0 0 19 12v-2M5 10v2a7 7 0 0 0 12 5M15 9.34V5a3 3 0 0 0-5.68-1.33M9 9v3a3 3 0 0 0 5.12 2.12M12 19v3M8 22h8"/></svg>
+          <span class="dock-label">Mic</span>
+        </button>
+
+        <button class="dock-btn" id="btn-cam" title="Camera (V)">
+          <svg class="icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-3v10l-6-3z"/></svg>
+          <svg class="icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m2 2 20 20M10.66 6H14a2 2 0 0 1 2 2v2.34l6-3v10l-2-1M16 16a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h2"/></svg>
+          <span class="dock-label">Cam</span>
+        </button>
+
+        <button class="dock-btn desktop-dock-only" id="btn-share" title="Share Screen (S)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4M12 13V7m-3 3 3-3 3 3"/></svg>
+          <span class="dock-label">Share</span>
+        </button>
+
+        <div class="popover-anchor">
+          <button class="dock-btn" id="btn-reactions" title="Reactions">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg>
+            <span class="dock-label">React</span>
+          </button>
+          <div id="reactions-popover" class="popover reactions-popover hidden">
+            <button data-emoji="👍">👍</button>
+            <button data-emoji="❤️">❤️</button>
+            <button data-emoji="😂">😂</button>
+            <button data-emoji="👏">👏</button>
+            <button data-emoji="🎉">🎉</button>
+            <button data-emoji="🔥">🔥</button>
+            <button data-emoji="😮">😮</button>
+            <button data-emoji="🤔">🤔</button>
+            <button data-emoji="👋">👋</button>
+            <button data-emoji="💯">💯</button>
+          </div>
+        </div>
+
+        <button class="dock-btn desktop-dock-only" id="btn-hand" title="Raise Hand (H)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 11V6a2 2 0 0 0-4 0v5M14 10V4a2 2 0 0 0-4 0v6M10 10.5V6a2 2 0 0 0-4 0v8M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>
+          <span class="dock-label">Hand</span>
+        </button>
+
+        <button class="dock-btn desktop-dock-only" id="btn-whiteboard" title="Whiteboard (W)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M8 10l2-2 3 3 3-3"/></svg>
+          <span class="dock-label">Board</span>
+        </button>
+
+        <button class="dock-btn desktop-dock-only" id="btn-captions" title="Live Captions">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M7 15h4M15 15h2M7 11h2M13 11h4"/></svg>
+          <span class="dock-label">CC</span>
+        </button>
+
+        <button class="dock-btn desktop-dock-only" id="btn-record" title="Record Call (R)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5" fill="currentColor"/></svg>
+          <span class="dock-label">Record</span>
+        </button>
+
+        <button class="dock-btn" id="btn-drawer-chat" title="Chat (C)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span class="dock-label">Chat</span>
+          <span id="dock-chat-dot" class="dock-badge hidden">0</span>
+        </button>
+
+        <button class="dock-btn" id="btn-drawer-people" title="Participants (P)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span class="dock-label">People</span>
+        </button>
+
+        <div class="popover-anchor">
+          <button class="dock-btn" id="btn-more" title="More options">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="1.5" fill="currentColor"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><circle cx="12" cy="19" r="1.5" fill="currentColor"/></svg>
+            <span class="dock-label">More</span>
+          </button>
+          <div id="more-popover" class="popover menu-popover hidden">
+            <button data-action="mobile-share" class="mobile-only-item">🖥️ Share Screen</button>
+            <button data-action="mobile-hand" class="mobile-only-item">✋ Raise / Lower Hand</button>
+            <button data-action="mobile-board" class="mobile-only-item">🎨 Whiteboard</button>
+            <button data-action="mobile-cc" class="mobile-only-item">💬 Toggle Live Captions</button>
+            <button data-action="mobile-record" class="mobile-only-item">⏺ Record Call</button>
+            <div class="menu-divider mobile-only-item"></div>
+            <button data-action="settings">⚙️ Audio &amp; Video Settings</button>
+            <button data-action="effects">✨ Video Effects &amp; Filters</button>
+            <button data-action="pip">🪟 Picture-in-Picture</button>
+            <button data-action="saver">📶 Audio-Only Saver Mode</button>
+            <button data-action="polls">📊 Open Polls</button>
+            <button data-action="notes">📝 Open Shared Notes</button>
+            <button data-action="stats">📡 Network Diagnostics</button>
+            <div class="menu-divider host-only hidden"></div>
+            <button data-action="toggle-lock" class="host-only hidden" id="menu-lock-btn">🔒 Lock Meeting</button>
+            <button data-action="toggle-waiting" class="host-only hidden" id="menu-waiting-btn">🚪 Enable Waiting Room</button>
+            <button data-action="end-all" class="danger host-real-only hidden">⛔ End Meeting for All</button>
+          </div>
+        </div>
+
+        <button class="dock-btn leave-btn" id="btn-leave" title="Leave Meeting">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10.68 13.31a16 16 0 0 0 3.41 2.6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7 2 2 0 0 1 1.72 2v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.42 19.42 0 0 1-3.33-2.67m-2.67-3.34a19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91"/><line x1="22" y1="2" x2="2" y2="22"/></svg>
+          <span class="dock-label">Leave</span>
+        </button>
+      </div>
+    </footer>
+  </section>
+
+  <!-- ======================== MODALS ======================== -->
+  <div id="modal-backdrop" class="modal-backdrop hidden">
+    <!-- Settings Modal -->
+    <div id="modal-settings" class="modal hidden" role="dialog" aria-labelledby="settings-title">
+      <div class="modal-header">
+        <h3 id="settings-title">Audio, Video &amp; Preferences</h3>
+        <button class="icon-btn sm modal-close" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="set-name">Display Name</label>
+          <input id="set-name" type="text" maxlength="40" />
+        </div>
+        <div class="form-group">
+          <label for="set-mic">Microphone</label>
+          <select id="set-mic"></select>
+        </div>
+        <div class="form-group">
+          <label for="set-cam">Camera</label>
+          <select id="set-cam"></select>
+        </div>
+        <div class="form-group" id="set-speaker-wrap">
+          <label for="set-speaker">Speaker Output</label>
+          <select id="set-speaker"></select>
+        </div>
+        <div class="form-group">
+          <label for="set-quality">Outgoing Video Quality</label>
+          <select id="set-quality">
+            <option value="low">Data Saver (360p, 15fps)</option>
+            <option value="hd" selected>HD Balanced (720p, 30fps)</option>
+            <option value="fhd">Full HD (1080p, 30fps)</option>
+          </select>
+        </div>
+        <label class="switch-row">
+          <span>Mirror local video preview</span>
+          <input id="set-mirror" type="checkbox" checked />
+          <span class="switch-ui"></span>
+        </label>
+        <label class="switch-row">
+          <span>Notification sounds (join, chat, hand)</span>
+          <input id="set-sounds" type="checkbox" checked />
+          <span class="switch-ui"></span>
+        </label>
+        <label class="switch-row">
+          <span>Echo cancellation &amp; noise suppression</span>
+          <input id="set-noise" type="checkbox" checked />
+          <span class="switch-ui"></span>
+        </label>
+
+        <div class="host-only hidden" style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border);">
+          <div class="section-label">Host Security Settings</div>
+          <div class="form-group">
+            <label for="set-room-password">Room Password (leave blank to clear)</label>
+            <input id="set-room-password" type="password" placeholder="Optional passcode" />
+          </div>
+          <button class="btn btn-secondary btn-sm" id="btn-save-room-security">Update Room Security</button>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-primary modal-close">Done</button>
+      </div>
+    </div>
+
+    <!-- Video Effects Modal -->
+    <div id="modal-effects" class="modal hidden" role="dialog">
+      <div class="modal-header">
+        <h3>Video Effects &amp; Filters</h3>
+        <button class="icon-btn sm modal-close">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="muted-text sm">Effects are rendered via real-time canvas processing so other participants see them too.</p>
+        <div class="effects-grid" id="call-effects-grid">
+          <button class="effect-card active" data-effect="none"><span>Natural</span><small>Original video</small></button>
+          <button class="effect-card" data-effect="blur-light"><span>Soft Blur</span><small>Gentle bokeh</small></button>
+          <button class="effect-card" data-effect="blur-strong"><span>Studio Vignette</span><small>Focused frame</small></button>
+          <button class="effect-card" data-effect="warm"><span>Warm Glow</span><small>Golden tone</small></button>
+          <button class="effect-card" data-effect="cool"><span>Cool Slate</span><small>Crisp modern</small></button>
+          <button class="effect-card" data-effect="bw"><span>Monochrome</span><small>Classic B&amp;W</small></button>
+          <button class="effect-card" data-effect="studio"><span>Bright Studio</span><small>Lift shadows</small></button>
+          <button class="effect-card" data-effect="vivid"><span>Vivid Pop</span><small>Higher contrast</small></button>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-primary modal-close">Apply &amp; Close</button>
+      </div>
+    </div>
+
+    <!-- Invite Modal -->
+    <div id="modal-invite" class="modal hidden" role="dialog">
+      <div class="modal-header">
+        <h3>Invite Participants</h3>
+        <button class="icon-btn sm modal-close">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="muted-text sm">Share this link or room code so others can join directly:</p>
+        <div class="copy-field">
+          <input id="invite-link-input" type="text" readonly />
+          <button class="btn btn-primary btn-sm" id="btn-invite-copy-link">Copy Link</button>
+        </div>
+        <div class="copy-field">
+          <input id="invite-code-input" type="text" readonly />
+          <button class="btn btn-secondary btn-sm" id="btn-invite-copy-code">Copy Code</button>
+        </div>
+        <div class="invite-actions">
+          <a id="invite-mailto" class="btn btn-ghost btn-sm" href="#">✉️ Share via Email</a>
+          <button class="btn btn-ghost btn-sm" id="btn-open-second-tab">↗ Open Test Tab</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Network Stats Modal -->
+    <div id="modal-stats" class="modal hidden" role="dialog">
+      <div class="modal-header">
+        <h3>Connection Diagnostics</h3>
+        <button class="icon-btn sm modal-close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="stats-content" class="stats-content">Gathering WebRTC stats…</div>
+      </div>
+    </div>
+
+    <!-- Keyboard Shortcuts Modal -->
+    <div id="modal-shortcuts" class="modal hidden" role="dialog">
+      <div class="modal-header">
+        <h3>Keyboard Shortcuts</h3>
+        <button class="icon-btn sm modal-close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="shortcuts-grid">
+          <div><kbd>M</kbd><span>Mute / Unmute Mic</span></div>
+          <div><kbd>V</kbd><span>Toggle Camera</span></div>
+          <div><kbd>S</kbd><span>Share Screen</span></div>
+          <div><kbd>H</kbd><span>Raise / Lower Hand</span></div>
+          <div><kbd>C</kbd><span>Toggle Chat Panel</span></div>
+          <div><kbd>P</kbd><span>Toggle Participants</span></div>
+          <div><kbd>W</kbd><span>Toggle Whiteboard</span></div>
+          <div><kbd>R</kbd><span>Start / Stop Recording</span></div>
+          <div><kbd>F</kbd><span>Toggle Fullscreen</span></div>
+          <div><kbd>?</kbd><span>Show Shortcuts</span></div>
+          <div><kbd>Esc</kbd><span>Close Overlay / Modal</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Socket.IO client served automatically by Express/Socket.IO -->
+  <script src="/socket.io/socket.io.js"></script>
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

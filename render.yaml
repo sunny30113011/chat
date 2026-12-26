@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: pulsemeet-videochat
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      # Optional: Add a TURN server so calls work across strict firewalls / mobile data
+      # - key: TURN_URL
+      #   sync: false
+      # - key: TURN_USER
+      #   sync: false
+      # - key: TURN_PASS
+      #   sync: false
